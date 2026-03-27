@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Narrative</title>
+    <link href="https://fonts.googleapis.com/css2?family=Droid+Sans+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Audio Elements -->
+    <!-- Place your mp3 file in the same folder and name it 'bg-music.mp3' -->
+    <audio id="bg-music" loop src="bg-music.mp3"></audio>
+    <audio id="key-sound" src="https://raw.githubusercontent.com/wesbos/JavaScript30/master/01%20-%20JavaScript%20Drum%20Kit/sounds/tink.wav" preload="auto"></audio>
+
+    <!-- CRT Overlay Effects -->
+    <div class="crt-overlay"></div>
+    <div class="scanlines"></div>
+    
+    <!-- Glitch & Blackout Overlay -->
+    <div id="blackout-overlay" class="hidden"></div>
+    
+    <!-- Cherry Blossoms Container -->
+    <div id="cherry-blossoms" class="hidden"></div>
+    
+    <!-- Music Player Side Panel -->
+    <div id="music-player" class="hidden">
+        <div class="player-controls">
+            <span id="music-btn" class="player-btn">⏸</span>
+            <div class="player-track">
+                <span class="track-name">bg-music.mp3</span>
+            </div>
+        </div>
+        <div class="player-quote">"Singing is the souls way of talking"</div>
+    </div>
+
+    <!-- Fullscreen Overlays for Intro -->
+    <div id="centered-text-overlay" class="hidden">
+        <h1 id="glitch-text-main"></h1>
+    </div>
+    
+    <div id="bottom-prompt-overlay" class="hidden" style="position: fixed; bottom: 40px; left: 0; width: 100%; text-align: center; font-family: 'Droid Sans Mono', monospace; font-size: 20px; color: #888; z-index: 120;">
+        <span class="blink">> press enter to continue_</span>
+    </div>
+
+    <!-- Main Terminal UI -->
+    <main class="terminal-container" id="main-terminal">
+        <!-- Terminal Window Frame Top -->
+        <div class="terminal-header">
+            <div class="terminal-buttons">
+                <span class="btn close"></span>
+                <span class="btn min"></span>
+                <span class="btn max"></span>
+            </div>
+            <div class="terminal-title">root@logos:~</div>
+        </div>
+
+        <div class="terminal-body" id="scroll-container">
+            <!-- The LOGOS Core Container -->
+            <div id="logos-core-container">
+                <div class="logos-core" id="logos-btn" title="Click to Pause/Resume"></div>
+            </div>
+
+            <!-- Terminal Output Area -->
+            <div id="output-area">
+                <!-- Text lines will be injected here via JS -->
+            </div>
+
+            <!-- Loading Bar for Phase 4 -->
+            <div id="loading-bar-container" class="hidden">
+                <div id="loading-bar"></div>
+                <div id="loading-text">0%</div>
+            </div>
+
+            <!-- Interactive Prompt Area (Hidden initially) -->
+            <div id="prompt-area" class="hidden">
+                <span class="prompt-text">> </span>
+                <span id="user-input"></span>
+                <span class="cursor">_</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
